@@ -1,0 +1,389 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Jeumpa Puteh Festival (JP Fest)
+// ===============================================================
+//
+// Collection: admins
+// Document ID: {uid} (Firebase Auth UID)
+// Fields:
+//   - active: bool (required) - true if the account is an active admin
+//   - (managed strictly via Firebase Console or Admin SDK)
+//
+// Collection: site_config
+// Document ID: {docId} (specifically 'main')
+// Fields:
+//   - heroBadge: string (required, <= 120 chars)
+//   - heroTitle: string (required, <= 160 chars)
+//   - heroSubtitle: string (required, <= 500 chars)
+//   - heroDate: string (required, <= 80 chars)
+//   - heroLocation: string (required, <= 120 chars)
+//   - heroStatusLabel: string (optional, <= 80 chars)
+//   - aboutTitle: string (required, <= 160 chars)
+//   - aboutDesc: string (required, <= 1000 chars)
+//   - announcement: string (required, <= 500 chars)
+//   - compLayout: string (required, 1..40 chars)
+//   - design: map (required, <= 20 keys, allowed design keys only)
+//   - sections: list (required, <= 20 items)
+//   - competitions: list (required, <= 50 items)
+//   - faqs: list (required, <= 50 items)
+//   - schedules: map (optional, <= 14 keys)
+//   - updatedAt: timestamp (optional)
+//
+// Collection: registrations (Private PII)
+// Document ID: {regCode} (^JPF-2027-[A-Z0-9]{8}$)
+// Fields:
+//   - regCode: string (required, immutable, == docId)
+//   - category: string (required, 2..100 chars)
+//   - fullName: string (required, 2..100 chars)
+//   - institution: string (required, 2..120 chars)
+//   - phone: string (required, matches '^[0-9+\-\s]{8,20}$')
+//   - teamName: string (required, <= 100 chars)
+//   - notes: string (required, <= 300 chars)
+//   - status: string (required, 'Menunggu Verifikasi' on create; 'Menunggu Verifikasi' | 'Terverifikasi' on update)
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//
+// Collection: tickets (Private PII)
+// Document ID: {ticketCode} (^TKT-2027-[A-Z0-9]{8}$)
+// Fields:
+//   - ticketCode: string (required, immutable, == docId)
+//   - name: string (required, 2..100 chars)
+//   - phone: string (required, matches '^[0-9+\-\s]{8,20}$')
+//   - visitDay: string (required, 3..80 chars)
+//   - status: string (required, 'Tiket Aktif' on create; 'Tiket Aktif' | 'Sudah Digunakan' | 'Dibatalkan' on update)
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//
+// Collection: public_status (Non-PII lookup by exact high-entropy code only)
+// Document ID: {code} (^(JPF|TKT)-2027-[A-Z0-9]{8}$)
+// Fields:
+//   - code: string (required, immutable, == docId)
+//   - kind: string (required, immutable, 'registration' | 'ticket')
+//   - maskedName: string (required, 1..100 chars)
+//   - label: string (required, 2..120 chars)
+//   - status: string (required, matches kind lifecycle)
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Admin authority is derived solely from verified Firebase Auth email
+    // paired with an active admin record in /admins/{uid}.
+    function isAdmin() {
+      return isAuthenticated() &&
+        'email_verified' in request.auth.token &&
+        request.auth.token.email_verified == true &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('active', false) == true;
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidPhone(phone) {
+      return phone is string && phone.matches('^[0-9+\\-\\s]{8,20}$');
+    }
+
+    function isValidList(listVal, maxSize) {
+      return listVal is list && listVal.size() <= maxSize;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidDesignMap(design) {
+      return design is map &&
+        design.keys().hasOnly([
+          'primaryColor',
+          'midColor',
+          'accentColor',
+          'pageBgColor',
+          'logoSrc',
+          'heroBgStyle',
+          'heroBgImageUrl'
+        ]) &&
+        isValidOptionalString(design, 'primaryColor', 20) &&
+        isValidOptionalString(design, 'midColor', 20) &&
+        isValidOptionalString(design, 'accentColor', 20) &&
+        isValidOptionalString(design, 'pageBgColor', 20) &&
+        isValidOptionalString(design, 'logoSrc', 500) &&
+        isValidOptionalString(design, 'heroBgStyle', 40) &&
+        isValidOptionalString(design, 'heroBgImageUrl', 500);
+    }
+
+    function isValidSiteConfig(data) {
+      return hasOnlyAllowedFields([
+          'heroBadge',
+          'heroTitle',
+          'heroSubtitle',
+          'heroDate',
+          'heroLocation',
+          'heroStatusLabel',
+          'aboutTitle',
+          'aboutDesc',
+          'announcement',
+          'compLayout',
+          'design',
+          'sections',
+          'competitions',
+          'faqs',
+          'schedules',
+          'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'heroBadge',
+          'heroTitle',
+          'heroSubtitle',
+          'heroDate',
+          'heroLocation',
+          'aboutTitle',
+          'aboutDesc',
+          'announcement',
+          'compLayout',
+          'design',
+          'sections',
+          'competitions',
+          'faqs'
+        ]) &&
+        isValidString(data.heroBadge, 0, 120) &&
+        isValidString(data.heroTitle, 0, 160) &&
+        isValidString(data.heroSubtitle, 0, 500) &&
+        isValidString(data.heroDate, 0, 80) &&
+        isValidString(data.heroLocation, 0, 120) &&
+        isValidOptionalString(data, 'heroStatusLabel', 80) &&
+        isValidString(data.aboutTitle, 0, 160) &&
+        isValidString(data.aboutDesc, 0, 1000) &&
+        isValidString(data.announcement, 0, 500) &&
+        isValidString(data.compLayout, 1, 40) &&
+        isValidDesignMap(data.design) &&
+        isValidList(data.sections, 20) &&
+        isValidList(data.competitions, 50) &&
+        isValidList(data.faqs, 50) &&
+        (!('schedules' in data) || (data.schedules is map && data.schedules.keys().size() <= 14)) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidRegistrationSchema(data, regCode) {
+      return regCode.matches('^JPF-2027-[A-Z0-9]{8}$') &&
+        hasOnlyAllowedFields([
+          'regCode',
+          'category',
+          'fullName',
+          'institution',
+          'phone',
+          'teamName',
+          'notes',
+          'status',
+          'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'regCode',
+          'category',
+          'fullName',
+          'institution',
+          'phone',
+          'teamName',
+          'notes',
+          'status',
+          'createdAt'
+        ]) &&
+        data.regCode == regCode &&
+        isValidString(data.category, 2, 100) &&
+        isValidString(data.fullName, 2, 100) &&
+        isValidString(data.institution, 2, 120) &&
+        isValidPhone(data.phone) &&
+        isValidString(data.teamName, 0, 100) &&
+        isValidString(data.notes, 0, 300) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidRegistrationCreate(regCode) {
+      return !exists(/databases/$(database)/documents/registrations/$(regCode)) &&
+        isValidRegistrationSchema(request.resource.data, regCode) &&
+        request.resource.data.status == 'Menunggu Verifikasi' &&
+        request.resource.data.createdAt == request.time;
+    }
+
+    function isValidRegistrationUpdate(regCode) {
+      return isValidRegistrationSchema(request.resource.data, regCode) &&
+        areImmutableFieldsUnchanged(['regCode', 'createdAt']) &&
+        request.resource.data.status in ['Menunggu Verifikasi', 'Terverifikasi'];
+    }
+
+    function isValidTicketSchema(data, ticketCode) {
+      return ticketCode.matches('^TKT-2027-[A-Z0-9]{8}$') &&
+        hasOnlyAllowedFields([
+          'ticketCode',
+          'name',
+          'phone',
+          'visitDay',
+          'status',
+          'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'ticketCode',
+          'name',
+          'phone',
+          'visitDay',
+          'status',
+          'createdAt'
+        ]) &&
+        data.ticketCode == ticketCode &&
+        isValidString(data.name, 2, 100) &&
+        isValidPhone(data.phone) &&
+        isValidString(data.visitDay, 3, 80) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTicketCreate(ticketCode) {
+      return !exists(/databases/$(database)/documents/tickets/$(ticketCode)) &&
+        isValidTicketSchema(request.resource.data, ticketCode) &&
+        request.resource.data.status == 'Tiket Aktif' &&
+        request.resource.data.createdAt == request.time;
+    }
+
+    function isValidTicketUpdate(ticketCode) {
+      return isValidTicketSchema(request.resource.data, ticketCode) &&
+        areImmutableFieldsUnchanged(['ticketCode', 'createdAt']) &&
+        request.resource.data.status in ['Tiket Aktif', 'Sudah Digunakan', 'Dibatalkan'];
+    }
+
+    function isValidPublicStatusSchema(data, code) {
+      return code.matches('^(JPF|TKT)-2027-[A-Z0-9]{8}$') &&
+        hasOnlyAllowedFields([
+          'code',
+          'kind',
+          'maskedName',
+          'label',
+          'status',
+          'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'code',
+          'kind',
+          'maskedName',
+          'label',
+          'status',
+          'createdAt'
+        ]) &&
+        data.code == code &&
+        isValidString(data.maskedName, 1, 100) &&
+        isValidString(data.label, 2, 120) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidPublicStatusCreate(code) {
+      return !exists(/databases/$(database)/documents/public_status/$(code)) &&
+        isValidPublicStatusSchema(request.resource.data, code) &&
+        request.resource.data.createdAt == request.time &&
+        (
+          (
+            request.resource.data.kind == 'registration' &&
+            code.matches('^JPF-2027-[A-Z0-9]{8}$') &&
+            request.resource.data.status == 'Menunggu Verifikasi' &&
+            existsAfter(/databases/$(database)/documents/registrations/$(code))
+          ) ||
+          (
+            request.resource.data.kind == 'ticket' &&
+            code.matches('^TKT-2027-[A-Z0-9]{8}$') &&
+            request.resource.data.status == 'Tiket Aktif' &&
+            existsAfter(/databases/$(database)/documents/tickets/$(code))
+          )
+        );
+    }
+
+    function isValidPublicStatusUpdate(code) {
+      return isValidPublicStatusSchema(request.resource.data, code) &&
+        areImmutableFieldsUnchanged(['code', 'kind', 'createdAt']) &&
+        (
+          (
+            request.resource.data.kind == 'registration' &&
+            code.matches('^JPF-2027-[A-Z0-9]{8}$') &&
+            request.resource.data.status in ['Menunggu Verifikasi', 'Terverifikasi']
+          ) ||
+          (
+            request.resource.data.kind == 'ticket' &&
+            code.matches('^TKT-2027-[A-Z0-9]{8}$') &&
+            request.resource.data.status in ['Tiket Aktif', 'Sudah Digunakan', 'Dibatalkan']
+          )
+        );
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Admin registry: signed-in user may check only their own admin document.
+    match /admins/{uid} {
+      allow get: if isOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+
+    // Public CMS configuration (specifically 'main').
+    match /site_config/{docId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidSiteConfig(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Private participant competition registrations (contains PII).
+    match /registrations/{regCode} {
+      allow get, list, delete: if isAdmin();
+      allow create: if isValidRegistrationCreate(regCode);
+      allow update: if isAdmin() && isValidRegistrationUpdate(regCode);
+    }
+
+    // Private visitor e-tickets (contains PII).
+    match /tickets/{ticketCode} {
+      allow get, list, delete: if isAdmin();
+      allow create: if isValidTicketCreate(ticketCode);
+      allow update: if isAdmin() && isValidTicketUpdate(ticketCode);
+    }
+
+    // Public status lookup (non-PII, exact high-entropy code get only).
+    match /public_status/{code} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isValidPublicStatusCreate(code);
+      allow update: if isAdmin() && isValidPublicStatusUpdate(code);
+      allow delete: if isAdmin();
+    }
+
+    // Default deny catch-all.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

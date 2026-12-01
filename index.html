@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeumpa Puteh Festival (JP Fest) — Portal Informasi &amp; Pendaftaran</title>
+  <meta name="description" content="Portal informasi resmi, publikasi kegiatan, E-Ticket pengunjung, dan pendaftaran kompetisi Jeumpa Puteh Festival (JP Fest) 2027 di Banda Aceh.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jeumpa Puteh Festival (JP Fest) 2027">
+  <meta property="og:description" content="Festival Seni, Budaya & Kreativitas Pemuda Aceh — Daftar lomba, cek status, dan klaim E-Ticket pengunjung.">
+  <meta property="og:image" content="./assets/jpfest-placeholder.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/jpfest-placeholder.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-emerald-950">
+
+  <!-- Top Announcement Strip (Public-Facing Only) -->
+  <div class="theme-bg-primary text-emerald-100 text-xs py-2 px-4 border-b border-emerald-800/80">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <p class="font-medium flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
+        <span>Portal Resmi Jeumpa Puteh Festival 2027 • Banda Aceh</span>
+      </p>
+      <span class="text-amber-300 font-semibold">Pendaftaran Gelombang I Dibuka!</span>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-card border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center p-1 shadow-sm group-hover:scale-105 transition overflow-hidden shrink-0">
+            <img src="./assets/jpfest-placeholder.svg" alt="Logo JP Fest" class="jp-logo-img w-full h-full object-contain">
+          </div>
+          <div class="truncate">
+            <span class="font-serif font-extrabold text-base sm:text-xl tracking-tight theme-text-primary block leading-none truncate">JEUMPA PUTEH</span>
+            <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-amber-600 uppercase block mt-0.5">Festival 2027</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#tentang" class="hover:text-emerald-900 transition">Tentang</a>
+          <a href="#cabang-lomba" class="hover:text-emerald-900 transition">Cabang Lomba</a>
+          <a href="#jadwal" class="hover:text-emerald-900 transition">Rundown</a>
+          <a href="#cek-status" class="hover:text-emerald-900 transition">Cek Status</a>
+          <a href="#faq" class="hover:text-emerald-900 transition">FAQ</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+          <button type="button" data-open-ticket class="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
+            Tiket Pengunjung
+          </button>
+          <button type="button" data-open-register class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white theme-bg-mid shadow-md shadow-emerald-950/15 transition flex items-center gap-2 cursor-pointer">
+            <span>Daftar Lomba</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-stone-100 shrink-0 cursor-pointer" aria-label="Menu Navigasi" aria-expanded="false" aria-controls="mobileMenu">
+          <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-stone-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#tentang" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-stone-100">Tentang Acara</a>
+      <a href="#cabang-lomba" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-stone-100">Cabang Lomba &amp; Kegiatan</a>
+      <a href="#jadwal" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-stone-100">Rundown Acara</a>
+      <a href="#cek-status" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-stone-100">Cek Status Pendaftaran</a>
+      <a href="#faq" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-stone-100">Tanya Jawab (FAQ)</a>
+      <div class="pt-3 grid grid-cols-2 gap-3 border-t border-stone-100">
+        <button type="button" data-open-ticket class="w-full py-3 rounded-xl text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 cursor-pointer">
+          Tiket Pengunjung
+        </button>
+        <button type="button" data-open-register class="w-full py-3 rounded-xl text-sm font-semibold text-white theme-bg-mid cursor-pointer">
+          Daftar Lomba
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative aceh-pattern text-white overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-80 h-80 sm:w-96 sm:h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -bottom-32 -left-24 w-80 h-80 sm:w-96 sm:h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-medium backdrop-blur-sm">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span id="heroBadgeDisplay">Festival Seni, Budaya &amp; Kreativitas Pemuda Aceh</span>
+          </div>
+
+          <h1 id="heroTitleDisplay" class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
+            Mekar Bersama dalam Harmoni <span class="text-gradient-gold">Jeumpa Puteh Festival</span>
+          </h1>
+
+          <p id="heroSubtitleDisplay" class="text-emerald-100/90 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Portal informasi resmi, publikasi kegiatan, dan kanal pendaftaran terpadu untuk kompetisi seni budaya, akademik, bazar UMKM kreatif, serta panggung ekspresi generasi muda di Banda Aceh.
+          </p>
+
+          <!-- Event Key Meta -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 max-w-2xl mx-auto lg:mx-0 text-left">
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-sm flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+                <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-emerald-200">Tanggal Pelaksanaan</p>
+                <p id="heroDateDisplay" class="font-semibold text-sm text-white truncate">15 – 17 Mei 2027</p>
+              </div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-sm flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-emerald-200">Lokasi Acara</p>
+                <p id="heroLocationDisplay" class="font-semibold text-sm text-white truncate">Taman Seni &amp; Budaya, Banda Aceh</p>
+              </div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-sm flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider text-emerald-200">Status Pendaftaran</p>
+                <p id="heroStatusDisplay" class="font-semibold text-sm text-white truncate">Gelombang I Dibuka</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <button type="button" data-open-register class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-emerald-950 font-bold text-base shadow-xl shadow-amber-500/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
+              <span>Daftar Lomba Sekarang</span>
+              <i data-lucide="arrow-up-right" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+            <a href="#cabang-lomba" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-base transition flex items-center justify-center gap-2">
+              <i data-lucide="compass" class="w-5 h-5 text-amber-300" aria-hidden="true"></i>
+              <span>Jelajahi Cabang Lomba</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5 max-w-md mx-auto lg:max-w-none">
+            <div class="bg-[#f3f4f6] rounded-2xl p-4 sm:p-5 border border-amber-300/40 shadow-inner flex items-center justify-center">
+              <img src="./assets/jpfest-placeholder.svg" alt="Logo Resmi Jeumpa Puteh Festival" class="jp-logo-img max-h-48 sm:max-h-56 w-auto object-contain mx-auto">
+            </div>
+
+            <div class="flex items-center justify-between border-b border-white/15 pb-3.5">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">Hitung Mundur Acara</p>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-white mt-0.5">Menuju Hari Pembukaan</h2>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 flex items-center justify-center text-amber-300 shrink-0">
+                <i data-lucide="calendar-clock" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <!-- Countdown Grid -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+              <div class="bg-emerald-950/75 border border-white/10 rounded-2xl p-2.5 sm:p-3">
+                <span id="cd-days" class="block font-serif text-xl sm:text-3xl font-extrabold text-amber-300">00</span>
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-200">Hari</span>
+              </div>
+              <div class="bg-emerald-950/75 border border-white/10 rounded-2xl p-2.5 sm:p-3">
+                <span id="cd-hours" class="block font-serif text-xl sm:text-3xl font-extrabold text-white">00</span>
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-200">Jam</span>
+              </div>
+              <div class="bg-emerald-950/75 border border-white/10 rounded-2xl p-2.5 sm:p-3">
+                <span id="cd-minutes" class="block font-serif text-xl sm:text-3xl font-extrabold text-white">00</span>
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-200">Menit</span>
+              </div>
+              <div class="bg-emerald-950/75 border border-white/10 rounded-2xl p-2.5 sm:p-3">
+                <span id="cd-seconds" class="block font-serif text-xl sm:text-3xl font-extrabold text-amber-300">00</span>
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-200">Detik</span>
+              </div>
+            </div>
+
+            <!-- Live Bulletin Box -->
+            <div class="bg-emerald-950/60 border border-amber-400/25 rounded-2xl p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                  <i data-lucide="megaphone" class="w-3.5 h-3.5" aria-hidden="true"></i> Info Panitia Terkini
+                </span>
+                <span class="text-[11px] text-emerald-300">Update Resmi</span>
+              </div>
+              <p id="liveAnnouncementDisplay" class="text-xs sm:text-sm text-emerald-50 leading-relaxed">
+                Pendaftaran Gelombang I telah dibuka! Dapatkan potongan biaya registrasi untuk 10 tim pendaftar pertama di setiap cabang lomba.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Reorderable Sections Wrapper -->
+  <main id="dynamicSectionsWrapper" class="flex flex-col">
+
+    <!-- Tentang Section -->
+    <section id="tentang" data-section-id="tentang" class="py-16 sm:py-20 bg-white border-b border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
+              Filosofi &amp; Tujuan Kegiatan
+            </span>
+            <h2 id="aboutTitleDisplay" class="font-serif text-3xl sm:text-4xl font-bold theme-text-primary leading-tight">
+              Merawat Warisan Budaya Aceh Lewat Inovasi Generasi Muda
+            </h2>
+            <p id="aboutDescDisplay" class="text-slate-600 leading-relaxed">
+              Terinspirasi dari keharuman dan ketulusan bunga Jeumpa Puteh (Cempaka Putih) yang menjadi kebanggaan Tanah Rencong, Jeumpa Puteh Festival (JP Fest) hadir sebagai ruang kolaborasi bagi pelajar, mahasiswa, seniman, dan pelaku UMKM kreatif.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+              Selama tiga hari penuh, festival ini memadukan kompetisi seni tradisi, adu gagasan akademik, pameran karya visual, hingga bazar kuliner dan kriya lokal dalam satu ekosistem festival yang inklusif.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 text-center">
+                <p class="font-serif text-2xl font-extrabold text-emerald-900">8+</p>
+                <p class="text-xs text-slate-600 mt-1">Cabang Lomba</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 text-center">
+                <p class="font-serif text-2xl font-extrabold text-amber-700">25 Jt+</p>
+                <p class="text-xs text-slate-600 mt-1">Total Hadiah</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 text-center">
+                <p class="font-serif text-2xl font-extrabold text-emerald-900">30+</p>
+                <p class="text-xs text-slate-600 mt-1">Tenant Bazar</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 text-center">
+                <p class="font-serif text-2xl font-extrabold text-amber-700">3 Hari</p>
+                <p class="text-xs text-slate-600 mt-1">Panggung Seni</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="p-6 rounded-3xl bg-stone-50 border border-stone-200/90 hover:border-emerald-300 hover:shadow-lg transition">
+              <div class="w-12 h-12 rounded-2xl theme-bg-mid text-amber-300 flex items-center justify-center mb-4">
+                <i data-lucide="music" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold theme-text-primary mb-2">Seni &amp; Budaya Aceh</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Pelestarian tari kreasi tradisi, hikayat, dan musik etnik Aceh yang dikemas segar bagi generasi masa kini.
+              </p>
+            </div>
+            <div class="p-6 rounded-3xl bg-stone-50 border border-stone-200/90 hover:border-amber-300 hover:shadow-lg transition">
+              <div class="w-12 h-12 rounded-2xl theme-bg-accent text-white flex items-center justify-center mb-4">
+                <i data-lucide="award" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold theme-text-primary mb-2">Kompetisi Akademik</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Mengasah daya kritis dan komunikasi pelajar melalui debat ilmiah, cerdas cermat, dan pidato bahasa asing.
+              </p>
+            </div>
+            <div class="p-6 rounded-3xl bg-stone-50 border border-stone-200/90 hover:border-amber-300 hover:shadow-lg transition">
+              <div class="w-12 h-12 rounded-2xl theme-bg-accent text-white flex items-center justify-center mb-4">
+                <i data-lucide="palette" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold theme-text-primary mb-2">Ekonomi Kreatif &amp; Visual</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Pameran fotografi, desain poster digital, serta bazar kuliner dan kerajinan tangan pelaku UMKM muda.
+              </p>
+            </div>
+            <div class="p-6 rounded-3xl bg-stone-50 border border-stone-200/90 hover:border-emerald-300 hover:shadow-lg transition">
+              <div class="w-12 h-12 rounded-2xl theme-bg-mid text-amber-300 flex items-center justify-center mb-4">
+                <i data-lucide="heart-handshake" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold theme-text-primary mb-2">Jejaring &amp; Kolaborasi</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Mempertemukan komunitas pelajar, mahasiswa, dan kreator se-Aceh untuk saling menginspirasi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cabang Lomba & Kegiatan Section -->
+    <section id="cabang-lomba" data-section-id="cabang-lomba" class="py-16 sm:py-20 bg-stone-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
+            Kanal Pendaftaran Resmi
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold theme-text-primary">
+            Cabang Lomba &amp; Partisipasi
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Pilih kategori kompetisi atau partisipasi bazar di bawah ini. Klik tombol daftar untuk mengisi formulir dan mendapatkan kode registrasi secara instan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-8" role="group" aria-label="Filter kategori lomba">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold theme-bg-mid text-white shadow-sm transition cursor-pointer">
+            Semua Kategori
+          </button>
+          <button type="button" data-filter="seni" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition cursor-pointer">
+            Seni &amp; Budaya
+          </button>
+          <button type="button" data-filter="akademik" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition cursor-pointer">
+            Akademik &amp; Bahasa
+          </button>
+          <button type="button" data-filter="kreatif" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition cursor-pointer">
+            Kreatif &amp; Bazar
+          </button>
+        </div>
+
+        <div id="competitionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Rundown / Jadwal Acara -->
+    <section id="jadwal" data-section-id="jadwal" class="py-16 sm:py-20 bg-white border-t border-b border-stone-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
+            Agenda Kegiatan
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold theme-text-primary">Rundown Jeumpa Puteh Festival</h2>
+          <p class="text-slate-600 text-sm sm:text-base">Rangkaian kegiatan utama selama tiga hari pelaksanaan festival.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 bg-stone-100 p-1.5 rounded-2xl mb-8" role="group" aria-label="Pilih hari rundown">
+          <button type="button" id="dayBtn1" aria-pressed="true" class="day-btn py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold theme-bg-mid text-white shadow transition cursor-pointer">
+            Hari 1 • 15 Mei
+          </button>
+          <button type="button" id="dayBtn2" aria-pressed="false" class="day-btn py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emerald-950 transition cursor-pointer">
+            Hari 2 • 16 Mei
+          </button>
+          <button type="button" id="dayBtn3" aria-pressed="false" class="day-btn py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emerald-950 transition cursor-pointer">
+            Hari 3 • 17 Mei
+          </button>
+        </div>
+
+        <div id="scheduleContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- Cek Status Pendaftaran Section -->
+    <section id="cek-status" data-section-id="cek-status" class="py-16 sm:py-20 bg-stone-50">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-10 shadow-xl shadow-stone-200/50">
+          <div class="text-center space-y-2 mb-7">
+            <div class="w-12 h-12 rounded-2xl theme-bg-mid text-amber-300 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="search-check" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold theme-text-primary">Cek Status Pendaftaran &amp; Tiket</h2>
+            <p class="text-sm text-slate-600">
+              Masukkan <strong>Kode Registrasi / E-Ticket</strong> Anda (contoh: <code class="bg-stone-100 px-1.5 py-0.5 rounded text-emerald-800">JPF-2027-A9K4M2X8</code>). Data pribadi peserta lain tetap terlindungi.
+            </p>
+          </div>
+
+          <search>
+            <form id="statusLookupForm" class="flex flex-col sm:flex-row gap-3">
+              <label for="statusQueryInput" class="visually-hidden">Kode Registrasi atau E-Ticket</label>
+              <input type="text" id="statusQueryInput" name="code" required maxlength="30" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="Ketik Kode Registrasi / E-Ticket..." class="flex-1 px-4 py-3.5 rounded-xl border border-stone-300 text-sm font-mono uppercase">
+              <button type="submit" class="px-6 py-3.5 rounded-xl theme-bg-mid text-white font-semibold text-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Periksa Data</span>
+              </button>
+            </form>
+          </search>
+
+          <div id="rememberedCodesBox" class="hidden mt-4 flex flex-wrap items-center gap-2"></div>
+
+          <div id="statusResultBox" aria-live="polite" class="hidden mt-6 p-5 rounded-2xl border bg-stone-50 animate-fade-in"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" data-section-id="faq" class="py-16 sm:py-20 bg-white border-t border-stone-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">Pusat Bantuan</span>
+          <h2 class="font-serif text-3xl font-bold theme-text-primary">Pertanyaan yang Sering Diajukan</h2>
+        </div>
+        <div class="space-y-3" id="faqContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="theme-bg-primary text-emerald-100 pt-14 pb-10 border-t border-emerald-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-emerald-800/80">
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-amber-400/40 flex items-center justify-center p-1 shadow-md overflow-hidden shrink-0">
+              <img src="./assets/jpfest-placeholder.svg" alt="Logo JP Fest" class="jp-logo-img w-full h-full object-contain">
+            </div>
+            <div>
+              <span class="font-serif font-extrabold text-xl tracking-tight text-white block leading-none">JEUMPA PUTEH</span>
+              <span class="text-[11px] font-bold tracking-[0.22em] text-amber-400 uppercase block mt-0.5">Festival 2027</span>
+            </div>
+          </div>
+          <p class="text-sm text-emerald-200/85 max-w-md leading-relaxed">
+            Wadah ekspresi budaya, kreativitas generasi muda, dan kolaborasi ekonomi kreatif di Banda Aceh.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider">Navigasi</h4>
+          <ul class="space-y-2 text-sm text-emerald-200/85">
+            <li><a href="#tentang" class="hover:text-amber-300 transition">Tentang Kegiatan</a></li>
+            <li><a href="#cabang-lomba" class="hover:text-amber-300 transition">Daftar Cabang Lomba</a></li>
+            <li><a href="#jadwal" class="hover:text-amber-300 transition">Rundown Acara</a></li>
+            <li><a href="#cek-status" class="hover:text-amber-300 transition">Cek Status Peserta</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider">Sekretariat Panitia</h4>
+          <ul class="space-y-2 text-sm text-emerald-200/85">
+            <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true"></i><span>Banda Aceh, Aceh</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true"></i><span>+62 812-6900-2027</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true"></i><span>@jeumpaputeh.fest</span></li>
+          </ul>
+          <div class="pt-2">
+            <button type="button" data-open-admin class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl theme-bg-mid border border-emerald-700 text-xs font-semibold text-amber-300 transition cursor-pointer">
+              <i data-lucide="lock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Portal Panitia</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-emerald-200/80 text-center sm:text-left">
+        <p>&copy; 2027 Panitia Pelaksana Jeumpa Puteh Festival. Seluruh hak cipta dilindungi.</p>
+        <p>Didukung Infrastruktur Cloud Firestore Aman</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DIALOG 1: PENDAFTARAN LOMBA / TENANT                                  -->
+  <!-- ===================================================================== -->
+  <dialog id="registerModal" closedby="any" aria-labelledby="registerModalTitle" class="jp-dialog w-full max-w-lg">
+    <div class="bg-white rounded-3xl w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative my-4 animate-fade-in">
+      <button type="button" data-close-dialog aria-label="Tutup formulir pendaftaran" class="absolute top-5 right-5 p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-stone-100 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+
+      <div id="registerFormSection">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2">Formulir Peserta</span>
+        <h2 id="registerModalTitle" class="font-serif text-2xl font-bold theme-text-primary">Registrasi Jeumpa Puteh Fest</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-6">Lengkapi data peserta atau perwakilan tim dengan benar.</p>
+
+        <form id="registrationForm" class="space-y-4">
+          <div>
+            <label for="regCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Cabang Lomba / Kategori *</label>
+            <select id="regCategory" name="category" required class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm"></select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="regFullName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nama Lengkap / Ketua Tim *</label>
+              <input type="text" id="regFullName" name="fullName" required minlength="2" maxlength="100" autocomplete="name" placeholder="Contoh: Cut Nyak Meutia" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm">
+            </div>
+            <div>
+              <label for="regInstitution" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Asal Sekolah / Instansi *</label>
+              <input type="text" id="regInstitution" name="institution" required minlength="2" maxlength="120" autocomplete="organization" placeholder="Contoh: SMAN 1 Banda Aceh" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="regPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nomor WhatsApp Aktif *</label>
+              <input type="tel" id="regPhone" name="phone" required minlength="8" maxlength="20" inputmode="tel" autocomplete="tel" pattern="[0-9+\-\s]{8,20}" placeholder="0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm">
+            </div>
+            <div>
+              <label for="regTeamName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nama Tim (Opsional)</label>
+              <input type="text" id="regTeamName" name="teamName" maxlength="100" placeholder="Kosongkan jika individu" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label for="regNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Catatan / Jumlah Anggota</label>
+            <input type="text" id="regNotes" name="notes" maxlength="300" placeholder="Contoh: Tim terdiri dari 5 penari" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm">
+          </div>
+
+          <button type="submit" id="regSubmitBtn" class="w-full py-3.5 rounded-xl theme-bg-mid text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Kirim Pendaftaran</span>
+            <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+
+      <div id="registerSuccessSection" class="hidden text-center space-y-4 py-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-10 h-10" aria-hidden="true"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold theme-text-primary">Pendaftaran Berhasil!</h3>
+        <p class="text-sm text-slate-600">Data Anda telah tersimpan aman. Simpan Kode Registrasi berikut untuk cek status dan konfirmasi pembayaran:</p>
+
+        <div class="bg-stone-100 border border-dashed border-emerald-400 rounded-2xl p-4">
+          <p class="text-xs uppercase tracking-wider text-slate-500">Kode Registrasi Anda</p>
+          <p id="generatedRegCode" class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-900 mt-1 select-all">JPF-2027-XXXXXXXX</p>
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-1">
+          <a id="waConfirmLink" href="https://wa.me/6281269002027" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Konfirmasi Pembayaran via WhatsApp</span>
+          </a>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button type="button" id="copyRegCodeBtn" class="flex-1 py-3 rounded-xl theme-bg-accent text-emerald-950 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Salin Kode</span>
+            </button>
+            <form method="dialog" class="flex-1">
+              <button type="submit" class="w-full py-3 rounded-xl bg-stone-200 hover:bg-stone-300 text-slate-800 font-semibold text-sm transition cursor-pointer">
+                Tutup
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- DIALOG 2: E-TICKET PENGUNJUNG                                         -->
+  <!-- ===================================================================== -->
+  <dialog id="ticketModal" closedby="any" aria-labelledby="ticketModalTitle" class="jp-dialog w-full max-w-md">
+    <div class="bg-white rounded-3xl w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative my-4 animate-fade-in">
+      <button type="button" data-close-dialog aria-label="Tutup modal tiket pengunjung" class="absolute top-5 right-5 p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-stone-100 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+
+      <div id="ticketFormSection">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">Gratis • Kuota Terbatas</span>
+        <h2 id="ticketModalTitle" class="font-serif text-2xl font-bold theme-text-primary">Klaim E-Ticket Pengunjung</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-6">Dapatkan akses masuk area bazar seni dan panggung pertunjukan JP Fest.</p>
+
+        <form id="ticketForm" class="space-y-4">
+          <div>
+            <label for="visName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nama Lengkap Pengunjung *</label>
+            <input type="text" id="visName" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label for="visPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nomor WhatsApp *</label>
+            <input type="tel" id="visPhone" name="phone" required minlength="8" maxlength="20" inputmode="tel" autocomplete="tel" pattern="[0-9+\-\s]{8,20}" placeholder="08xxxxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label for="visDay" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Rencana Hari Kunjungan *</label>
+            <select id="visDay" name="visitDay" required class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-sm">
+              <option value="Hari 1 (15 Mei 2027)">Hari 1 — Pembukaan &amp; Tari Tradisi (15 Mei)</option>
+              <option value="Hari 2 (16 Mei 2027)">Hari 2 — Kompetisi &amp; Pameran Kreatif (16 Mei)</option>
+              <option value="Hari 3 (17 Mei 2027)">Hari 3 — Malam Puncak &amp; Penganugerahan (17 Mei)</option>
+              <option value="Terusan 3 Hari">Tiket Terusan 3 Hari Penuh</option>
+            </select>
+          </div>
+          <button type="submit" id="visSubmitBtn" class="w-full py-3.5 rounded-xl theme-bg-accent text-emerald-950 font-bold text-sm shadow-lg transition cursor-pointer">
+            Terbitkan E-Ticket Sekarang
+          </button>
+        </form>
+      </div>
+
+      <div id="ticketSuccessSection" class="hidden text-center space-y-4 py-3">
+        <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+          <i data-lucide="ticket" class="w-8 h-8" aria-hidden="true"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold theme-text-primary">E-Ticket Terbit!</h3>
+        <p class="text-xs text-slate-600">Tunjukkan kode atau QR ini kepada petugas di gerbang masuk area festival.</p>
+        <div class="theme-bg-primary text-white rounded-2xl p-5 border border-amber-400/40 space-y-3">
+          <p class="text-[11px] uppercase tracking-widest text-amber-300">Kode E-Ticket JP Fest</p>
+          <div class="bg-white p-2 rounded-xl inline-block">
+            <canvas id="ticketQrCanvas" aria-label="QR Code E-Ticket"></canvas>
+          </div>
+          <p id="generatedTicketCode" class="font-mono text-xl font-extrabold tracking-wider select-all">TKT-2027-XXXXXXXX</p>
+          <p id="generatedTicketHolder" class="text-xs text-emerald-200">Pengunjung</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="w-full py-3 rounded-xl bg-stone-200 hover:bg-stone-300 text-slate-800 font-semibold text-sm transition cursor-pointer">
+            Selesai
+          </button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- DIALOG 3: PORTAL ADMIN PANITIA (FIREBASE AUTH PROTECTED)              -->
+  <!-- ===================================================================== -->
+  <dialog id="adminModal" closedby="any" aria-labelledby="adminModalTitle" class="jp-dialog w-full max-w-5xl">
+    <div class="bg-white rounded-3xl w-full p-5 sm:p-8 shadow-2xl border border-stone-200 relative my-2 sm:my-4 animate-fade-in">
+      <button type="button" data-close-dialog aria-label="Tutup portal panitia" class="sticky top-2 float-right z-10 p-2 rounded-xl bg-white/95 text-slate-500 hover:text-slate-800 hover:bg-stone-100 shadow-sm border border-stone-200/70 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+
+      <!-- Admin Login Gate -->
+      <div id="adminLoginView" class="max-w-sm mx-auto py-8 space-y-5">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 rounded-2xl theme-bg-mid text-amber-300 flex items-center justify-center mx-auto">
+            <i data-lucide="shield" class="w-7 h-7" aria-hidden="true"></i>
+          </div>
+          <h2 id="adminModalTitle" class="font-serif text-2xl font-bold theme-text-primary">Login Panitia JP Fest</h2>
+          <p class="text-xs text-slate-600">Masuk menggunakan akun Firebase Authentication panitia yang telah terverifikasi.</p>
+        </div>
+
+        <div id="adminFirebaseWarning" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed">
+          Konfigurasi Firebase (<code>VITE_FIREBASE_*</code>) belum terpasang di build ini. Lengkapi <code>.env</code> atau GitHub Secrets terlebih dahulu.
+        </div>
+
+        <form id="adminLoginForm" class="space-y-3">
+          <div>
+            <label for="adminEmailInput" class="block text-xs font-bold text-slate-700 mb-1">Email Panitia</label>
+            <input type="email" id="adminEmailInput" name="email" required autocomplete="username" placeholder="panitia@domain.org" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+            <input type="password" id="adminPasswordInput" name="password" required autocomplete="current-password" minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+          </div>
+          <p id="adminLoginError" role="alert" class="hidden text-xs text-red-600 font-medium"></p>
+          <button type="submit" id="adminLoginSubmitBtn" class="w-full py-3 rounded-xl theme-bg-mid text-white font-bold text-sm transition cursor-pointer">
+            Masuk ke Dashboard
+          </button>
+        </form>
+
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-stone-200"></div>
+          <span class="px-3 text-[11px] uppercase tracking-wider text-slate-400">atau</span>
+          <div class="flex-grow border-t border-stone-200"></div>
+        </div>
+
+        <button type="button" id="adminGoogleLoginBtn" class="w-full py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 text-slate-700 font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="log-in" class="w-4 h-4 text-emerald-800" aria-hidden="true"></i>
+          <span>Masuk dengan Google Admin</span>
+        </button>
+      </div>
+
+      <!-- Admin Dashboard Main Content -->
+      <div id="adminDashboardView" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4 pr-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Sistem Manajemen Event &amp; CMS</span>
+            <h3 class="font-serif text-2xl font-bold theme-text-primary">Dashboard Panitia Jeumpa Puteh Fest</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="exportCsvBtn" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Ekspor CSV</span>
+            </button>
+            <button type="button" id="adminLogoutBtn" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="log-out" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Keluar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 bg-stone-100 p-1.5 rounded-2xl">
+          <button type="button" data-admin-tab="peserta" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold theme-bg-mid text-white shadow-sm transition cursor-pointer">
+            Data Peserta &amp; Tiket
+          </button>
+          <button type="button" data-admin-tab="cms-konten" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-emerald-950 transition cursor-pointer">
+            CMS Konten &amp; Hero
+          </button>
+          <button type="button" data-admin-tab="cms-lomba" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-emerald-950 transition cursor-pointer">
+            CMS Cabang Lomba &amp; FAQ
+          </button>
+          <button type="button" data-admin-tab="cms-layout" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-emerald-950 transition cursor-pointer">
+            Desain &amp; Tata Letak
+          </button>
+        </div>
+
+        <!-- TAB 1: DATA PESERTA & TIKET -->
+        <div id="adminPanel-peserta" class="admin-panel space-y-5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <p class="text-xs text-slate-500">Total Pendaftar Lomba</p>
+              <p id="statTotalReg" class="font-serif text-2xl font-extrabold theme-text-primary mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <p class="text-xs text-emerald-700">Terverifikasi</p>
+              <p id="statVerifiedReg" class="font-serif text-2xl font-extrabold text-emerald-900 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <p class="text-xs text-amber-800">Menunggu Verifikasi</p>
+              <p id="statPendingReg" class="font-serif text-2xl font-extrabold text-amber-700 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <p class="text-xs text-slate-500">E-Ticket Pengunjung</p>
+              <p id="statTotalTickets" class="font-serif text-2xl font-extrabold text-slate-800 mt-1">0</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-stone-200 rounded-2xl">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-stone-100 text-slate-700 text-xs uppercase tracking-wider border-b border-stone-200">
+                  <th class="py-3 px-4">Kode</th>
+                  <th class="py-3 px-4">Peserta / Tim</th>
+                  <th class="py-3 px-4">Cabang Lomba</th>
+                  <th class="py-3 px-4">WhatsApp</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" class="divide-y divide-stone-200 bg-white">
+                <tr>
+                  <td colspan="6" class="py-8 text-center text-slate-400 text-sm">Belum ada data pendaftar.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: CMS KONTEN UTAMA & HERO -->
+        <div id="adminPanel-cms-konten" class="admin-panel hidden space-y-5">
+          <form id="cmsContentForm" class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+            <h4 class="font-serif text-lg font-bold theme-text-primary">Edit Konten Hero, Info Acara &amp; Tentang</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cmsHeroBadge" class="block text-xs font-bold uppercase text-slate-700 mb-1">Tagline Atas Hero</label>
+                <input type="text" id="cmsHeroBadge" maxlength="120" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+              </div>
+              <div>
+                <label for="cmsHeroDate" class="block text-xs font-bold uppercase text-slate-700 mb-1">Tanggal Pelaksanaan</label>
+                <input type="text" id="cmsHeroDate" maxlength="80" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cmsHeroTitle" class="block text-xs font-bold uppercase text-slate-700 mb-1">Judul Utama Hero</label>
+                <input type="text" id="cmsHeroTitle" maxlength="160" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+              </div>
+              <div>
+                <label for="cmsHeroLocation" class="block text-xs font-bold uppercase text-slate-700 mb-1">Lokasi Acara</label>
+                <input type="text" id="cmsHeroLocation" maxlength="120" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+              </div>
+            </div>
+            <div>
+              <label for="cmsHeroSubtitle" class="block text-xs font-bold uppercase text-slate-700 mb-1">Deskripsi Sub-Judul Hero</label>
+              <textarea id="cmsHeroSubtitle" rows="2" maxlength="500" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white"></textarea>
+            </div>
+            <div>
+              <label for="adminAnnouncementInput" class="block text-xs font-bold uppercase text-slate-700 mb-1">Pengumuman Panitia Terkini (Banner Hero)</label>
+              <input type="text" id="adminAnnouncementInput" maxlength="500" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+            </div>
+            <hr class="border-stone-200">
+            <div>
+              <label for="cmsAboutTitle" class="block text-xs font-bold uppercase text-slate-700 mb-1">Judul Seksi Tentang Acara</label>
+              <input type="text" id="cmsAboutTitle" maxlength="160" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+            </div>
+            <div>
+              <label for="cmsAboutDesc" class="block text-xs font-bold uppercase text-slate-700 mb-1">Deskripsi Utama Tentang Acara</label>
+              <textarea id="cmsAboutDesc" rows="3" maxlength="1000" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white"></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-xl theme-bg-mid text-white text-xs font-bold shadow transition cursor-pointer">
+                Simpan Perubahan Konten
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: CMS CABANG LOMBA & FAQ -->
+        <div id="adminPanel-cms-lomba" class="admin-panel hidden space-y-6">
+          <form id="cmsCompForm" class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h4 id="cmsCompFormHeading" class="font-serif text-base font-bold theme-text-primary">Tambah Cabang Lomba / Partisipasi Baru</h4>
+              <button type="button" id="cmsCompCancelEditBtn" class="hidden px-3 py-1 rounded-lg bg-stone-200 text-slate-700 text-xs font-semibold cursor-pointer">
+                Batal Edit
+              </button>
+            </div>
+            <input type="hidden" id="cmsCompId">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="cmsCompTitle" class="block text-xs font-bold text-slate-700 mb-1">Nama Cabang Lomba *</label>
+                <input type="text" id="cmsCompTitle" required maxlength="100" placeholder="Contoh: Tari Saman" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+              </div>
+              <div>
+                <label for="cmsCompCategory" class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+                <select id="cmsCompCategory" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+                  <option value="seni">Seni &amp; Budaya</option>
+                  <option value="akademik">Akademik &amp; Bahasa</option>
+                  <option value="kreatif">Kreatif &amp; Bazar</option>
+                </select>
+              </div>
+              <div>
+                <label for="cmsCompLevel" class="block text-xs font-bold text-slate-700 mb-1">Jenjang Peserta *</label>
+                <input type="text" id="cmsCompLevel" required maxlength="80" placeholder="Contoh: SMA Sederajat" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="cmsCompFee" class="block text-xs font-bold text-slate-700 mb-1">Biaya Pendaftaran *</label>
+                <input type="text" id="cmsCompFee" required maxlength="60" placeholder="Contoh: Rp 100.000 / Tim" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+              </div>
+              <div>
+                <label for="cmsCompQuota" class="block text-xs font-bold text-slate-700 mb-1">Kuota Maksimal *</label>
+                <input type="text" id="cmsCompQuota" required maxlength="40" placeholder="Contoh: 20 Tim" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+              </div>
+              <div>
+                <label for="cmsCompDesc" class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat *</label>
+                <input type="text" id="cmsCompDesc" required maxlength="250" placeholder="Keterangan singkat lomba..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-xl theme-bg-mid text-white text-xs font-bold cursor-pointer">
+                Simpan Cabang Lomba
+              </button>
+            </div>
+          </form>
+
+          <div class="border border-stone-200 rounded-2xl overflow-hidden bg-white">
+            <div class="bg-stone-100 px-4 py-2.5 border-b border-stone-200">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-slate-700">Daftar Cabang Lomba (Tampilkan / Sembunyikan / Edit)</h5>
+            </div>
+            <div id="cmsCompetitionsList" class="divide-y divide-stone-200"></div>
+          </div>
+
+          <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+            <h4 class="font-serif text-base font-bold theme-text-primary">Kelola Pertanyaan Umum (FAQ)</h4>
+            <form id="cmsFaqForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <label for="cmsFaqQ" class="visually-hidden">Pertanyaan Baru</label>
+              <input type="text" id="cmsFaqQ" required maxlength="200" placeholder="Pertanyaan baru..." class="sm:col-span-5 px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+              <label for="cmsFaqA" class="visually-hidden">Jawaban Panitia</label>
+              <input type="text" id="cmsFaqA" required maxlength="600" placeholder="Jawaban panitia..." class="sm:col-span-5 px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+              <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl theme-bg-accent text-emerald-950 text-xs font-bold cursor-pointer">
+                + Tambah
+              </button>
+            </form>
+            <div id="cmsFaqList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: DESAIN & TATA LETAK -->
+        <div id="adminPanel-cms-layout" class="admin-panel hidden space-y-5">
+          <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 class="font-serif text-lg font-bold theme-text-primary">Palet Warna Tema Festival</h4>
+                <p class="text-xs text-slate-500">Pilih preset warna atau sesuaikan palet halaman.</p>
+              </div>
+              <button type="button" id="resetDesignBtn" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 text-xs font-semibold text-slate-700 cursor-pointer">
+                Reset Desain Default
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" data-color-preset="#022c22,#064e3b,#f59e0b,#fafaf9" class="p-2.5 rounded-xl border border-stone-200 bg-white hover:border-emerald-700 flex items-center gap-2 text-left cursor-pointer">
+                <span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #022c22 50%, #f59e0b 50%);"></span>
+                <span class="text-xs font-semibold text-slate-700 truncate">Zamrud Aceh</span>
+              </button>
+              <button type="button" data-color-preset="#1e1b4b,#312e81,#eab308,#f8fafc" class="p-2.5 rounded-xl border border-stone-200 bg-white hover:border-emerald-700 flex items-center gap-2 text-left cursor-pointer">
+                <span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #1e1b4b 50%, #eab308 50%);"></span>
+                <span class="text-xs font-semibold text-slate-700 truncate">Indigo Kerajaan</span>
+              </button>
+              <button type="button" data-color-preset="#450a0a,#7f1d1d,#fbbf24,#fffbeb" class="p-2.5 rounded-xl border border-stone-200 bg-white hover:border-emerald-700 flex items-center gap-2 text-left cursor-pointer">
+                <span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #450a0a 50%, #fbbf24 50%);"></span>
+                <span class="text-xs font-semibold text-slate-700 truncate">Marun Tradisi</span>
+              </button>
+              <button type="button" data-color-preset="#0f172a,#1e293b,#38bdf8,#f1f5f9" class="p-2.5 rounded-xl border border-stone-200 bg-white hover:border-emerald-700 flex items-center gap-2 text-left cursor-pointer">
+                <span class="w-5 h-5 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #0f172a 50%, #38bdf8 50%);"></span>
+                <span class="text-xs font-semibold text-slate-700 truncate">Samudra Modern</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              <div class="bg-white p-2.5 rounded-xl border border-stone-200">
+                <label for="designPrimaryColor" class="block text-[11px] font-bold text-slate-600 mb-1">Warna Utama</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="designPrimaryColor" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                  <span id="designPrimaryHex" class="font-mono text-xs text-slate-600">#022c22</span>
+                </div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-stone-200">
+                <label for="designMidColor" class="block text-[11px] font-bold text-slate-600 mb-1">Warna Tombol</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="designMidColor" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                  <span id="designMidHex" class="font-mono text-xs text-slate-600">#064e3b</span>
+                </div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-stone-200">
+                <label for="designAccentColor" class="block text-[11px] font-bold text-slate-600 mb-1">Warna Aksen</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="designAccentColor" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                  <span id="designAccentHex" class="font-mono text-xs text-slate-600">#f59e0b</span>
+                </div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-stone-200">
+                <label for="designPageBgColor" class="block text-[11px] font-bold text-slate-600 mb-1">Latar Halaman</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="designPageBgColor" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                  <span id="designPageBgHex" class="font-mono text-xs text-slate-600">#fafaf9</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div class="bg-white p-4 rounded-xl border border-stone-200 space-y-2">
+                <label for="designLogoUrl" class="block text-xs font-bold text-slate-700">URL Logo Resmi (HTTPS atau ./assets/...)</label>
+                <input type="text" id="designLogoUrl" maxlength="300" placeholder="./assets/jpfest.jpg atau https://..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs">
+                <p class="text-[11px] text-slate-500">Simpan file logo ke folder <code>public/assets/</code> agar cepat &amp; bebas batas dokumen Firestore 1 MB.</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-stone-200 space-y-2">
+                <label for="designHeroBgStyle" class="block text-xs font-bold text-slate-700">Gaya Background Hero</label>
+                <select id="designHeroBgStyle" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs font-semibold bg-white">
+                  <option value="pattern">Pola Geometris Khas Aceh (Default)</option>
+                  <option value="gradient">Gradien Mewah Dua Warna</option>
+                  <option value="solid">Warna Solid Bersih</option>
+                  <option value="image">Gambar / Foto Latar (URL HTTPS)</option>
+                </select>
+                <div id="heroBgImageControls" class="hidden pt-1">
+                  <label for="designHeroBgUrl" class="visually-hidden">URL Gambar Background Hero</label>
+                  <input type="url" id="designHeroBgUrl" maxlength="300" placeholder="https://contoh.com/banner.jpg" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" id="saveDesignBtn" class="px-4 py-2 rounded-xl theme-bg-mid text-white text-xs font-bold cursor-pointer">
+                Simpan Pengaturan Desain
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+            <h4 class="font-serif text-lg font-bold theme-text-primary">Gaya Tampilan Kartu Cabang Lomba</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" id="layoutOpt-grid-3" class="layout-opt-btn p-3.5 rounded-xl border-2 border-emerald-900 bg-white text-left transition cursor-pointer">
+                <p class="text-xs font-bold theme-text-primary">Grid 3 Kolom (Default)</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Tampilan kartu seimbang untuk desktop</p>
+              </button>
+              <button type="button" id="layoutOpt-grid-2" class="layout-opt-btn p-3.5 rounded-xl border border-stone-200 bg-white text-left transition cursor-pointer">
+                <p class="text-xs font-bold theme-text-primary">Grid 2 Kolom Lebar</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Kartu lebih lega dengan deskripsi luas</p>
+              </button>
+              <button type="button" id="layoutOpt-list" class="layout-opt-btn p-3.5 rounded-xl border border-stone-200 bg-white text-left transition cursor-pointer">
+                <p class="text-xs font-bold theme-text-primary">Daftar Horizontal (1 Kolom)</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Ringkas &amp; cepat dipindai dari atas ke bawah</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-serif text-lg font-bold theme-text-primary">Urutan &amp; Visibilitas Seksi Halaman</h4>
+                <p class="text-xs text-slate-500">Atur urutan kemunculan seksi atau sembunyikan sementara bagian tertentu.</p>
+              </div>
+              <button type="button" id="resetLayoutBtn" class="px-3 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 text-xs font-semibold text-slate-700 cursor-pointer">
+                Reset Urutan
+              </button>
+            </div>
+            <div id="cmsSectionOrderList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 theme-bg-primary text-white px-4 py-3 rounded-2xl shadow-2xl border border-amber-400/40 items-center gap-3 max-w-sm animate-fade-in">
+    <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true"></i>
+    <span id="toastMessage" class="text-xs sm:text-sm font-medium">Notifikasi sistem</span>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

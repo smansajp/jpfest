@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+:root {
+  --theme-primary: #022c22;
+  --theme-primary-mid: #064e3b;
+  --theme-accent: #f59e0b;
+  --theme-accent-dark: #d97706;
+  --theme-page-bg: #fafaf9;
+  --hero-bg-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(251, 191, 36, 0.08) 1px, #022c22 1px);
+  --hero-bg-size: 36px 36px;
+  --hero-bg-pos: 0 0, 18px 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  background-color: var(--theme-page-bg);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aceh-pattern {
+  background-color: var(--theme-primary);
+  background-image: var(--hero-bg-image);
+  background-size: var(--hero-bg-size);
+  background-position: var(--hero-bg-pos);
+}
+
+/* Dynamic CMS Theme Bindings (without breaking hover states) */
+.theme-bg-primary { background-color: var(--theme-primary); }
+.theme-bg-mid { background-color: var(--theme-primary-mid); }
+.theme-bg-mid:hover { filter: brightness(1.1); }
+.theme-text-primary { color: var(--theme-primary); }
+.theme-border-mid { border-color: var(--theme-primary-mid); }
+.theme-bg-accent { background-color: var(--theme-accent); }
+.theme-text-accent { color: var(--theme-accent); }
+.theme-text-accent-dark { color: var(--theme-accent-dark); }
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fde68a 0%, var(--theme-accent) 50%, var(--theme-accent-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog.jp-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+dialog.jp-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.jp-dialog::backdrop {
+  background-color: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible focus ring & visual helpers */
+:focus-visible {
+  outline: 3px solid var(--theme-accent-dark);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Non-intrusive form validation feedback after interaction */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #dc2626;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}

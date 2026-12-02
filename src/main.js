@@ -917,11 +917,10 @@ function resetCompForm() {
 
 let adminBannerTimer = null;
 
-function showAdminSaveFeedback(message, { isError = false } = {}) {
+function showAdminSaveFeedback(message, { isError = false, statusElId = null } = {}) {
   const banner = document.getElementById('adminSaveBanner');
   const textEl = document.getElementById('adminSaveBannerText');
-  const iconEl = document.getElementById('adminSaveBannerIcon');
-  if (!banner || !textEl) return;
+  const iconWrap = document.getElementById('adminSaveBannerIconWrap');
 
   const timeStr = new Date().toLocaleTimeString('id-ID', {
     hour: '2-digit',
@@ -929,32 +928,53 @@ function showAdminSaveFeedback(message, { isError = false } = {}) {
     second: '2-digit',
   });
 
-  banner.className = `sticky top-2 z-20 rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md animate-fade-in ${
-    isError
-      ? 'bg-red-50 border-red-300 text-red-900'
-      : 'bg-emerald-50 border-emerald-300 text-emerald-950'
-  }`;
+  if (banner && textEl) {
+    banner.className = `sticky top-2 z-20 rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md animate-fade-in ${
+      isError
+        ? 'bg-red-50 border-red-300 text-red-900'
+        : 'bg-emerald-50 border-emerald-300 text-emerald-950'
+    }`;
 
-  if (iconEl) {
-    iconEl.setAttribute('data-lucide', isError ? 'info' : 'check-circle-2');
-    iconEl.className = `w-5 h-5 shrink-0 ${isError ? 'text-red-600' : 'text-emerald-700'}`;
+    if (iconWrap) {
+      iconWrap.replaceChildren(
+        createLucideIcon(
+          isError ? 'info' : 'check-circle-2',
+          `w-5 h-5 shrink-0 ${isError ? 'text-red-600' : 'text-emerald-700'}`
+        )
+      );
+    }
+
+    textEl.textContent = isError
+      ? `Gagal menyimpan: ${message}`
+      : `Tersimpan (${timeStr}) • ${message}`;
+    banner.classList.remove('hidden');
+    refreshIcons();
+
+    clearTimeout(adminBannerTimer);
+    if (!isError) {
+      adminBannerTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 6000);
+    }
   }
 
-  textEl.textContent = isError
-    ? `Gagal menyimpan: ${message}`
-    : `Tersimpan (${timeStr}) • ${message}`;
-  banner.classList.remove('hidden');
-  refreshIcons();
-
-  clearTimeout(adminBannerTimer);
-  if (!isError) {
-    adminBannerTimer = setTimeout(() => {
-      banner.classList.add('hidden');
-    }, 6000);
+  if (statusElId) {
+    const inlineEl = document.getElementById(statusElId);
+    if (inlineEl) {
+      inlineEl.className = `text-xs font-semibold ${isError ? 'text-red-600' : 'text-emerald-700'}`;
+      inlineEl.textContent = isError ? `Gagal: ${message}` : `✓ Tersimpan (${timeStr})`;
+      inlineEl.classList.remove('hidden');
+      clearTimeout(inlineEl._hideTimer);
+      if (!isError) {
+        inlineEl._hideTimer = setTimeout(() => {
+          inlineEl.classList.add('hidden');
+        }, 5000);
+      }
+    }
   }
 }
 
-async function persistCmsChanges(successMsg, triggerBtn = null) {
+async function persistCmsChanges(successMsg, triggerBtn = null, statusElId = null) {
   let originalLabel = '';
   if (triggerBtn) {
     if (!triggerBtn.dataset.defaultLabel) {
@@ -968,7 +988,7 @@ async function persistCmsChanges(successMsg, triggerBtn = null) {
   applyThemeAndCms();
   try {
     await saveCmsToFirestore(state.cms);
-    showAdminSaveFeedback(successMsg);
+    showAdminSaveFeedback(successMsg, { statusElId });
     showToast(successMsg);
     if (triggerBtn) {
       triggerBtn.textContent = '✓ Tersimpan!';
@@ -978,7 +998,7 @@ async function persistCmsChanges(successMsg, triggerBtn = null) {
       }, 2000);
     }
   } catch (err) {
-    showAdminSaveFeedback(err.message || 'Gagal menyimpan perubahan.', { isError: true });
+    showAdminSaveFeedback(err.message || 'Gagal menyimpan perubahan.', { isError: true, statusElId });
     showToast(err.message);
     if (triggerBtn) {
       triggerBtn.textContent = originalLabel;
@@ -1234,7 +1254,8 @@ function bindEvents() {
     if (annVal) state.cms.announcement = annVal;
     await persistCmsChanges(
       'Konten landing page berhasil diperbarui!',
-      document.getElementById('cmsContentSubmitBtn')
+      document.getElementById('cmsContentSubmitBtn'),
+      'contentSaveStatus'
     );
   });
 
@@ -1313,7 +1334,7 @@ function bindEvents() {
     d.logoSrc = sanitizeImageUrl(document.getElementById('designLogoUrl').value, FALLBACK_LOGO);
     d.heroBgImageUrl = sanitizeImageUrl(document.getElementById('designHeroBgUrl').value, '');
     state.cms.design = d;
-    await persistCmsChanges('Pengaturan warna & latar disimpan!', e.currentTarget);
+    await persistCmsChanges('Pengaturan warna & latar disimpan!', e.currentTarget, 'designSaveStatus');
   });
 
   document.getElementById('designHeroBgStyle')?.addEventListener('change', (e) => {

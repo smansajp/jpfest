@@ -103,6 +103,23 @@ dialog.jp-dialog::backdrop {
   white-space: nowrap;
 }
 
+/* Native popover="manual" toast positioning in Top Layer */
+#toast[popover] {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  margin: 0;
+}
+
+#toast[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+}
+
+@supports not selector(:popover-open) {
+  #toast[popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
 /* Non-intrusive form validation feedback after interaction */
 input:user-invalid,
 select:user-invalid,

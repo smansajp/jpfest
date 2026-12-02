@@ -74,13 +74,31 @@ export function showToast(message) {
   const toastMsg = document.getElementById('toastMessage');
   if (!toast || !toastMsg) return;
 
+  // Suppress background page toast when a modal dialog is open (use inline modal feedback instead)
+  if (document.querySelector('dialog[open]')) {
+    return;
+  }
+
   toastMsg.textContent = String(message || '');
-  toast.classList.remove('hidden');
-  toast.classList.add('flex');
+
+  if (typeof toast.showPopover === 'function') {
+    if (!toast.matches(':popover-open')) {
+      toast.showPopover();
+    }
+  } else {
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+  }
 
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
-    toast.classList.add('hidden');
-    toast.classList.remove('flex');
-  }, 3500);
+    if (typeof toast.hidePopover === 'function') {
+      if (toast.matches(':popover-open')) {
+        toast.hidePopover();
+      }
+    } else {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }
+  }, 4000);
 }

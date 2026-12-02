@@ -687,6 +687,17 @@
           </button>
         </div>
 
+        <!-- Inline Admin Save Confirmation Banner -->
+        <div id="adminSaveBanner" role="status" aria-live="polite" class="hidden sticky top-2 z-20 rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md animate-fade-in">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <i id="adminSaveBannerIcon" data-lucide="check-circle-2" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span id="adminSaveBannerText" class="truncate sm:whitespace-normal"></span>
+          </div>
+          <button type="button" id="adminSaveBannerClose" aria-label="Tutup notifikasi simpan" class="p-1 rounded-lg hover:bg-black/5 shrink-0 cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
         <!-- TAB 1: DATA PESERTA & TIKET -->
         <div id="adminPanel-peserta" class="admin-panel space-y-5">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -771,7 +782,7 @@
               <textarea id="cmsAboutDesc" rows="3" maxlength="1000" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white"></textarea>
             </div>
             <div class="flex justify-end">
-              <button type="submit" class="px-5 py-2.5 rounded-xl theme-bg-mid text-white text-xs font-bold shadow transition cursor-pointer">
+              <button type="submit" id="cmsContentSubmitBtn" class="px-5 py-2.5 rounded-xl theme-bg-mid text-white text-xs font-bold shadow transition cursor-pointer">
                 Simpan Perubahan Konten
               </button>
             </div>
@@ -821,7 +832,7 @@
               </div>
             </div>
             <div class="flex justify-end">
-              <button type="submit" class="px-4 py-2 rounded-xl theme-bg-mid text-white text-xs font-bold cursor-pointer">
+              <button type="submit" id="cmsCompSubmitBtn" class="px-4 py-2 rounded-xl theme-bg-mid text-white text-xs font-bold cursor-pointer">
                 Simpan Cabang Lomba
               </button>
             </div>
@@ -841,7 +852,7 @@
               <input type="text" id="cmsFaqQ" required maxlength="200" placeholder="Pertanyaan baru..." class="sm:col-span-5 px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
               <label for="cmsFaqA" class="visually-hidden">Jawaban Panitia</label>
               <input type="text" id="cmsFaqA" required maxlength="600" placeholder="Jawaban panitia..." class="sm:col-span-5 px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
-              <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl theme-bg-accent text-emerald-950 text-xs font-bold cursor-pointer">
+              <button type="submit" id="cmsFaqSubmitBtn" class="sm:col-span-2 py-2 px-3 rounded-xl theme-bg-accent text-emerald-950 text-xs font-bold cursor-pointer">
                 + Tambah
               </button>
             </form>
@@ -976,9 +987,12 @@
   </dialog>
 
   <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 theme-bg-primary text-white px-4 py-3 rounded-2xl shadow-2xl border border-amber-400/40 items-center gap-3 max-w-sm animate-fade-in">
+  <div id="toast" popover="manual" role="region" aria-label="Notifikasi" aria-live="polite" class="theme-bg-primary text-white px-4 py-3 rounded-2xl shadow-2xl border border-amber-400/40 items-center gap-3 max-w-sm animate-fade-in">
     <i data-lucide="info" class="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true"></i>
-    <span id="toastMessage" class="text-xs sm:text-sm font-medium">Notifikasi sistem</span>
+    <span id="toastMessage" class="text-xs sm:text-sm font-medium flex-1">Notifikasi sistem</span>
+    <button type="button" popovertarget="toast" popovertargetaction="hide" aria-label="Tutup notifikasi" class="p-1 rounded-lg text-emerald-200 hover:text-white hover:bg-white/10 shrink-0 cursor-pointer">
+      <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+    </button>
   </div>
 
   <script type="module" src="/src/main.js"></script>

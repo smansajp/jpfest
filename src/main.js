@@ -672,9 +672,9 @@ function renderAdminStatsAndTable() {
               const nextStatus = isVer ? 'Menunggu Verifikasi' : 'Terverifikasi';
               try {
                 await updateRegistrationVerification(reg.regCode, nextStatus);
-                showToast(`Status ${reg.regCode} diperbarui: ${nextStatus}`);
+                showAdminSaveFeedback(`Status ${reg.regCode} diperbarui menjadi "${nextStatus}".`);
               } catch (err) {
-                showToast(err.message);
+                showAdminSaveFeedback(err.message || 'Gagal memperbarui status.', { isError: true });
               }
             },
           }),
@@ -685,9 +685,9 @@ function renderAdminStatsAndTable() {
             onClick: async () => {
               try {
                 await removeRegistrationRecord(reg.regCode);
-                showToast(`Data ${reg.regCode} dihapus.`);
+                showAdminSaveFeedback(`Data pendaftar ${reg.regCode} berhasil dihapus.`);
               } catch (err) {
-                showToast(err.message);
+                showAdminSaveFeedback(err.message || 'Gagal menghapus data.', { isError: true });
               }
             },
           }),
@@ -915,19 +915,84 @@ function resetCompForm() {
   document.getElementById('cmsCompCancelEditBtn')?.classList.add('hidden');
 }
 
-async function persistCmsChanges(successMsg) {
+let adminBannerTimer = null;
+
+function showAdminSaveFeedback(message, { isError = false } = {}) {
+  const banner = document.getElementById('adminSaveBanner');
+  const textEl = document.getElementById('adminSaveBannerText');
+  const iconEl = document.getElementById('adminSaveBannerIcon');
+  if (!banner || !textEl) return;
+
+  const timeStr = new Date().toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+
+  banner.className = `sticky top-2 z-20 rounded-2xl border px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md animate-fade-in ${
+    isError
+      ? 'bg-red-50 border-red-300 text-red-900'
+      : 'bg-emerald-50 border-emerald-300 text-emerald-950'
+  }`;
+
+  if (iconEl) {
+    iconEl.setAttribute('data-lucide', isError ? 'info' : 'check-circle-2');
+    iconEl.className = `w-5 h-5 shrink-0 ${isError ? 'text-red-600' : 'text-emerald-700'}`;
+  }
+
+  textEl.textContent = isError
+    ? `Gagal menyimpan: ${message}`
+    : `Tersimpan (${timeStr}) • ${message}`;
+  banner.classList.remove('hidden');
+  refreshIcons();
+
+  clearTimeout(adminBannerTimer);
+  if (!isError) {
+    adminBannerTimer = setTimeout(() => {
+      banner.classList.add('hidden');
+    }, 6000);
+  }
+}
+
+async function persistCmsChanges(successMsg, triggerBtn = null) {
+  let originalLabel = '';
+  if (triggerBtn) {
+    if (!triggerBtn.dataset.defaultLabel) {
+      triggerBtn.dataset.defaultLabel = triggerBtn.textContent;
+    }
+    originalLabel = triggerBtn.dataset.defaultLabel;
+    triggerBtn.disabled = true;
+    triggerBtn.textContent = 'Menyimpan...';
+  }
+
   applyThemeAndCms();
   try {
     await saveCmsToFirestore(state.cms);
+    showAdminSaveFeedback(successMsg);
     showToast(successMsg);
+    if (triggerBtn) {
+      triggerBtn.textContent = '✓ Tersimpan!';
+      clearTimeout(triggerBtn._labelTimer);
+      triggerBtn._labelTimer = setTimeout(() => {
+        triggerBtn.textContent = originalLabel;
+      }, 2000);
+    }
   } catch (err) {
+    showAdminSaveFeedback(err.message || 'Gagal menyimpan perubahan.', { isError: true });
     showToast(err.message);
+    if (triggerBtn) {
+      triggerBtn.textContent = originalLabel;
+    }
+  } finally {
+    if (triggerBtn) {
+      triggerBtn.disabled = false;
+    }
   }
 }
 
 function exportParticipantsCSV() {
   if (state.registrations.length === 0) {
-    showToast('Belum ada data pendaftar untuk diekspor.');
+    showAdminSaveFeedback('Belum ada data pendaftar untuk diekspor.', { isError: true });
     return;
   }
   const headers = ['Kode Registrasi', 'Nama Lengkap', 'Instansi', 'Cabang Lomba', 'WhatsApp', 'Nama Tim', 'Status'];
@@ -952,7 +1017,7 @@ function exportParticipantsCSV() {
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
-  showToast('File CSV pendaftar berhasil diunduh.');
+  showAdminSaveFeedback('File CSV pendaftar berhasil diunduh.');
 }
 
 /* ========================================================================= */
@@ -1135,6 +1200,9 @@ function bindEvents() {
   });
 
   document.getElementById('exportCsvBtn')?.addEventListener('click', exportParticipantsCSV);
+  document.getElementById('adminSaveBannerClose')?.addEventListener('click', () => {
+    document.getElementById('adminSaveBanner')?.classList.add('hidden');
+  });
 
   // Admin Tabs
   document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
@@ -1164,7 +1232,10 @@ function bindEvents() {
     state.cms.aboutDesc = document.getElementById('cmsAboutDesc').value.trim();
     const annVal = document.getElementById('adminAnnouncementInput').value.trim();
     if (annVal) state.cms.announcement = annVal;
-    await persistCmsChanges('Konten landing page berhasil diperbarui!');
+    await persistCmsChanges(
+      'Konten landing page berhasil diperbarui!',
+      document.getElementById('cmsContentSubmitBtn')
+    );
   });
 
   // CMS Competition Save
@@ -1197,7 +1268,10 @@ function bindEvents() {
     }
 
     resetCompForm();
-    await persistCmsChanges(editId ? 'Cabang lomba berhasil diperbarui!' : 'Cabang lomba baru ditambahkan!');
+    await persistCmsChanges(
+      editId ? 'Cabang lomba berhasil diperbarui!' : 'Cabang lomba baru ditambahkan!',
+      document.getElementById('cmsCompSubmitBtn')
+    );
   });
 
   document.getElementById('cmsCompCancelEditBtn')?.addEventListener('click', resetCompForm);
@@ -1210,7 +1284,7 @@ function bindEvents() {
     if (!q || !a) return;
     state.cms.faqs.push({ id: `faq-${Date.now()}`, q, a, visible: true });
     e.currentTarget.reset();
-    await persistCmsChanges('Item FAQ baru ditambahkan.');
+    await persistCmsChanges('Item FAQ baru ditambahkan.', document.getElementById('cmsFaqSubmitBtn'));
   });
 
   // CMS Theme Presets & Inputs
@@ -1229,7 +1303,7 @@ function bindEvents() {
     });
   });
 
-  document.getElementById('saveDesignBtn')?.addEventListener('click', async () => {
+  document.getElementById('saveDesignBtn')?.addEventListener('click', async (e) => {
     const d = { ...DEFAULT_CMS.design, ...(state.cms.design || {}) };
     d.primaryColor = sanitizeHexColor(document.getElementById('designPrimaryColor').value, d.primaryColor);
     d.midColor = sanitizeHexColor(document.getElementById('designMidColor').value, d.midColor);
@@ -1239,7 +1313,7 @@ function bindEvents() {
     d.logoSrc = sanitizeImageUrl(document.getElementById('designLogoUrl').value, FALLBACK_LOGO);
     d.heroBgImageUrl = sanitizeImageUrl(document.getElementById('designHeroBgUrl').value, '');
     state.cms.design = d;
-    await persistCmsChanges('Pengaturan warna & latar disimpan!');
+    await persistCmsChanges('Pengaturan warna & latar disimpan!', e.currentTarget);
   });
 
   document.getElementById('designHeroBgStyle')?.addEventListener('change', (e) => {

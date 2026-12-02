@@ -12,6 +12,7 @@ import {
   lookupPublicStatus,
   observeAdminAuth,
   removeRegistrationRecord,
+  requestAdminEmailVerification,
   saveCmsToFirestore,
   submitRegistrationRecord,
   submitVisitorTicketRecord,
@@ -1057,11 +1058,13 @@ function bindEvents() {
   document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errEl = document.getElementById('adminLoginError');
+    const resendBtn = document.getElementById('resendVerifyEmailBtn');
     const submitBtn = document.getElementById('adminLoginSubmitBtn');
     const email = document.getElementById('adminEmailInput').value;
     const password = document.getElementById('adminPasswordInput').value;
 
     errEl?.classList.add('hidden');
+    resendBtn?.classList.add('hidden');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Memverifikasi...';
 
@@ -1073,9 +1076,41 @@ function bindEvents() {
         errEl.textContent = err.message || 'Login admin gagal.';
         errEl.classList.remove('hidden');
       }
+      if (err?.code === 'EMAIL_NOT_VERIFIED') {
+        resendBtn?.classList.remove('hidden');
+      }
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Masuk ke Dashboard';
+    }
+  });
+
+  document.getElementById('resendVerifyEmailBtn')?.addEventListener('click', async () => {
+    const email = document.getElementById('adminEmailInput').value;
+    const password = document.getElementById('adminPasswordInput').value;
+    const resendBtn = document.getElementById('resendVerifyEmailBtn');
+    const errEl = document.getElementById('adminLoginError');
+    if (!email || !password) {
+      showToast('Isi email dan kata sandi terlebih dahulu.');
+      return;
+    }
+
+    resendBtn.disabled = true;
+    resendBtn.textContent = 'Mengirim email verifikasi...';
+    try {
+      const res = await requestAdminEmailVerification(email, password);
+      if (res.alreadyVerified) {
+        resendBtn.classList.add('hidden');
+        errEl?.classList.add('hidden');
+        showToast('Email sudah terverifikasi! Silakan klik Masuk ke Dashboard.');
+      } else {
+        showToast(`Link verifikasi dikirim ke ${res.email}. Cek Inbox/Spam lalu klik linknya.`);
+      }
+    } catch (err) {
+      showToast(err.message || 'Gagal mengirim email verifikasi.');
+    } finally {
+      resendBtn.disabled = false;
+      resendBtn.textContent = 'Kirim Link Verifikasi ke Email Ini';
     }
   });
 

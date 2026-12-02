@@ -1,6 +1,7 @@
 import {
   GoogleAuthProvider,
   onAuthStateChanged,
+  sendEmailVerification,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -255,7 +256,10 @@ export async function lookupPublicStatus(rawCode) {
 export async function verifyAdminAuthorization(user) {
   if (!user || !db) return false;
   if (!user.emailVerified) {
-    throw new Error('Email akun admin belum terverifikasi di Firebase Authentication.');
+    await signOut(auth);
+    const err = new Error('Email akun admin belum terverifikasi di Firebase Authentication.');
+    err.code = 'EMAIL_NOT_VERIFIED';
+    throw err;
   }
   const adminDoc = await getDoc(doc(db, 'admins', user.uid));
   if (!adminDoc.exists() || adminDoc.data()?.active !== true) {
@@ -265,6 +269,19 @@ export async function verifyAdminAuthorization(user) {
     );
   }
   return true;
+}
+
+export async function requestAdminEmailVerification(email, password) {
+  if (!firebaseConfigured || !auth) {
+    throw new Error('Firebase belum dikonfigurasi.');
+  }
+  const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+  if (cred.user.emailVerified) {
+    return { alreadyVerified: true };
+  }
+  await sendEmailVerification(cred.user);
+  await signOut(auth);
+  return { alreadyVerified: false, email: cred.user.email };
 }
 
 export async function loginAdminWithEmail(email, password) {
